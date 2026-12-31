@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reese Holland</title>
+<meta name="claude:search" content="Personal website for Reese Holland, set in an animated Dutch tulip field with a windmill. Visitors drag the sun from dawn to night, stir the wind, plant tulips, and turn any name into its own tulip. Bold illustrated look in sunset orange, plum, yellow and pink. A portfolio or personal homepage with work, about and contact sections.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--plum:#2b0f3a;--sun:#ffc72e;--pink:#ff4f8b;--cream:#fff6e6;--red:#d92b3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--plum);color:var(--plum);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}
+p{margin:0;max-width:60ch}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:min(94vh,900px);min-height:600px;background:#c23a3f;overflow:hidden;color:#fff}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.top{position:relative;pointer-events:none;padding:18px max(5vw,20px)}
+nav{display:flex;gap:4px 22px;justify-content:flex-end;font-weight:600}
+nav a{pointer-events:auto;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero h1{font-size:clamp(50px,9.8vw,136px);line-height:.92;margin-top:clamp(4px,2vh,24px)}
+.hero h1 span{display:block}
+.dial{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:var(--plum);border-radius:22px;padding:10px 20px 12px}
+.dial label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+.dial output{color:var(--sun)}
+.dial input{width:100%;height:32px;margin:0;display:block;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,#f2809c,#4db4ec 35%,#ff8a3c 70%,#3b2a86) center/100% 8px no-repeat;border-radius:8px;cursor:grab}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--sun);border:4px solid #fff}
+.dial input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sun);border:4px solid #fff}
+.dial p{font-size:14px;line-height:1.35}
+</style>
+<header class="hero" id="home">
+  <canvas id="sky" role="img" aria-label="A windmill standing over striped tulip fields. The light follows the time of day."></canvas>
+  <div class="top">
+    <nav aria-label="Main"><a href="#tulip">Your tulip</a><a href="#work">Work</a><a href="#about">About</a><a href="#hello">Contact</a></nav>
+    <h1><span>Reese</span><span>Holland</span></h1>
+  </div>
+  <div class="dial">
+    <label for="time"><span>Time of day</span><output id="clock" for="time">Sunset</output></label>
+    <input id="time" type="range" min="0" max="100" value="70">
+    <p>Drag the sun. Sweep for wind. Tap the field to plant.</p>
+  </div>
+</header>
+
+<style>
+#tulip{background:var(--sun)}
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.maker canvas{width:100%;aspect-ratio:1;display:block;border-radius:50% 50% 28px 28px;background:var(--pink)}
+.maker p{margin:16px 0 26px}
+.maker label{font-weight:800;display:block;margin-bottom:8px}
+.maker input{width:100%;font:600 20px Figtree,system-ui,sans-serif;padding:14px 18px;border:3px solid var(--plum);border-radius:16px;background:#fff;color:var(--plum)}
+.maker h3{font-size:clamp(24px,3vw,34px);margin-top:28px;overflow-wrap:anywhere}
+.maker #traits{margin:8px 0 24px}
+button{font:800 17px Figtree,system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--plum);color:#fff;cursor:pointer}
+button:hover{background:var(--red)}
+@media(max-width:640px){.maker{grid-template-columns:minmax(0,1fr)}.maker canvas{max-width:360px;margin:auto}}
+</style>
+<section class="band" id="tulip"><div class="in maker">
+  <canvas id="bloom" role="img" aria-label="The tulip grown from the name you typed"></canvas>
+  <div>
+    <h2>Every name grows a different tulip</h2>
+    <p>Type yours. The same letters always grow the same flower, and you can plant it in the field up top.</p>
+    <label for="who">Name</label>
+    <input id="who" maxlength="24" autocomplete="off" value="Reese">
+    <h3 id="variety"></h3>
+    <p id="traits"></p>
+    <button id="plant" type="button">Plant it in the field</button>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--cream)}
+#work .note{margin:12px 0 36px}
+.works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px}
+.works article{grid-column:span 6}
+.works article:first-child{grid-column:span 12}
+.works svg{width:100%;display:block;border-radius:28px}
+.works h3{font-size:clamp(22px,2.6vw,30px);margin:18px 0 6px}
+@media(max-width:640px){.works article{grid-column:span 12}}
+</style>
+<section class="band" id="work"><div class="in">
+  <h2>Work</h2>
+  <p class="note">Sample projects, holding the space for real ones.</p>
+  <div class="works">
+    <article>
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A lit ferry crossing dark water under a large moon">
+        <defs><linearGradient id="n1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a1766"/><stop offset="1" stop-color="#c2407f"/></linearGradient><linearGradient id="n2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a2a78"/><stop offset="1" stop-color="#1c0f45"/></linearGradient></defs>
+        <path fill="url(#n1)" d="M0 0h1200v340H0z"/><circle cx="850" cy="190" r="130" fill="#ffd9a0"/><path d="M850 60a130 130 0 0 1 0 260 170 170 0 0 0 0-260" fill="#ffb77a"/>
+        <path d="M0 340V290q120-40 260-14t300-6 280 20 360-22v72z" fill="#5a2170"/><path fill="url(#n2)" d="M0 338h1200v182H0z"/>
+        <g fill="#ffd9a0"><rect x="760" y="352" width="180" height="7" rx="3"/><rect x="790" y="376" width="130" height="7" rx="3"/><rect x="740" y="404" width="190" height="8" rx="4"/><rect x="800" y="436" width="90" height="8" rx="4"/><rect x="770" y="470" width="160" height="9" rx="4"/></g>
+        <path d="M190 330h500l-46 74H250z" fill="#d92b3a"/><path d="M212 366h455l-23 38H250z" fill="#961c3c"/><path d="M262 262h340v68H262z" fill="#fff6e6"/><path d="M262 306h340v24H262z" fill="#e2c3c4"/><path d="M320 206h210v56H320z" fill="#fff6e6"/><path d="M430 130h54v76h-54z" fill="#ff4f8b"/><path d="M430 130h54v20h-54z" fill="#2b0f3a"/>
+        <g fill="#ffc72e"><path d="M284 278h32v26h-32zM336 278h32v26h-32zM388 278h32v26h-32zM440 278h32v26h-32zM492 278h32v26h-32zM544 278h32v26h-32zM340 222h34v24h-34zM392 222h34v24h-34zM470 222h34v24h-34z"/><path opacity=".7" d="M284 420h32v8h-32zM350 430h60v8h-60zM440 420h90v8h-90zM380 456h110v8H380zM420 484h50v8h-50z"/></g>
+        <path d="M457 122q-10-34 30-42t30-40" fill="none" stroke="#e79ac0" stroke-width="16" stroke-linecap="round"/>
+      </svg>
+      <h3>Night ferry</h3><p>A picture story about the last boat home.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 600 460" role="img" aria-label="A portable radio standing on a beach at low tide">
+        <path fill="#ff8a3c" d="M0 0h600v460H0z"/><circle cx="450" cy="150" r="80" fill="#ffc72e"/><path d="M0 210h600v110H0z" fill="#177a94"/><path d="M0 290q75-26 150 0t150 0 150 0 150 0v60H0z" fill="#7fd0d0"/><path d="M0 318q75-26 150 0t150 0 150 0 150 0v142H0z" fill="#ffdd9c"/><path d="M130 398h400l-60 26H190z" fill="#dfa562"/>
+        <path d="M400 170 486 40" stroke="#2b0f3a" stroke-width="7" stroke-linecap="round"/><circle cx="486" cy="40" r="9" fill="#d92b3a"/><path d="M190 170v-26a16 16 0 0 1 16-16h150a16 16 0 0 1 16 16v26" fill="none" stroke="#2b0f3a" stroke-width="13"/><rect x="130" y="166" width="320" height="236" rx="26" fill="#d92b3a"/><path d="M130 350h320v26a26 26 0 0 1-26 26H156a26 26 0 0 1-26-26z" fill="#a01b3b"/>
+        <circle cx="220" cy="278" r="68" fill="#2b0f3a"/><circle cx="220" cy="278" r="48" fill="#5d2b6d"/><circle cx="220" cy="278" r="17" fill="#ff4f8b"/><rect x="308" y="206" width="118" height="54" rx="9" fill="#fff6e6"/><path d="M324 242v-13m14 13v-20m14 20v-13m14 13v-20m14 20v-13m14 13v-20m14 20v-13" stroke="#2b0f3a" stroke-width="3"/><path d="M372 214v40" stroke="#d92b3a" stroke-width="5"/><circle cx="334" cy="312" r="24" fill="#ffc72e"/><path d="M334 312v-19" stroke="#2b0f3a" stroke-width="5"/><circle cx="400" cy="312" r="24" fill="#ffc72e"/><path d="m400 312 14-13" stroke="#2b0f3a" stroke-width="5"/>
+      </svg>
+      <h3>Low tide radio</h3><p>An hour of slow songs, recorded by the sea.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 600 460" role="img" aria-label="Three paper kites flying above a green dyke">
+        <path fill="#2f9fe0" d="M0 0h600v460H0z"/><g fill="#d8f0fb"><path d="M30 190a34 34 0 0 1 50-30 46 46 0 0 1 86 6 28 28 0 0 1 20 52H50a24 24 0 0 1-20-28M400 330a28 28 0 0 1 44-22 40 40 0 0 1 74 8 24 24 0 0 1 14 44H416a20 20 0 0 1-16-30"/></g>
+        <path d="M0 400q300-90 600-10v70H0z" fill="#168a5a"/><path d="M0 430q300-70 600-8v38H0z" fill="#0c6549"/>
+        <g fill="none" stroke="#fff6e6" stroke-width="3"><path d="M330 226Q300 320 262 372M140 330Q200 340 262 372M490 190Q420 330 262 372"/></g>
+        <path d="m300 36 92 82-62 108-104-84z" fill="#ff4f8b"/><path d="m300 36 30 190-104-84z" fill="#d92b3a"/><path d="M226 142 392 118" stroke="#fff6e6" stroke-width="5"/>
+        <path d="m108 226 58 44-26 60-62-34z" fill="#ffc72e"/><path d="m108 226 32 104-62-34z" fill="#ff8a3c"/><path d="m500 86 54 50-64 54-40-62z" fill="#5d2b8d"/><path d="m500 86-10 104-40-62z" fill="#2b0f3a"/>
+        <g transform="translate(262 372)"><circle cy="-16" r="11" fill="#7a4028"/><path d="M-13-4h26l5 40h-36z" fill="#d92b3a"/></g>
+      </svg>
+      <h3>Paper kite club</h3><p>Fold, string, run. Templates for windy Sundays.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+#about{background:var(--pink)}
+.abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,6vw,88px);align-items:end}
+.abt p{font-size:clamp(19px,2.2vw,25px);line-height:1.4;font-weight:600}
+#hello{background:var(--plum);color:var(--cream)}
+#hello a.mail{display:inline-block;font:400 clamp(22px,5vw,52px)/1.1 Chango,"Arial Black",sans-serif;color:var(--sun);margin:22px 0 8px;text-underline-offset:8px;text-decoration-thickness:4px;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;margin-top:clamp(48px,7vw,90px)}
+footer a{min-height:44px}
+@media(max-width:640px){.abt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in abt">
+  <h2>Hi, I'm Reese</h2>
+  <p>This is my corner of the internet: flat land, a very big sky, and whatever I'm making at the moment. Stay for a sunset.</p>
+</div></section>
+<section class="band" id="hello"><div class="in">
+  <h2>Say hello</h2>
+  <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+  <p>Sample address, until the real one goes in.</p>
+  <footer><span>Reese Holland</span><a href="#home">Back to the field</a></footer>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),TAU=Math.PI*2;
+const cv=$('sky'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),css=(a,o=1)=>`rgba(${a.map(Math.round)},${o})`;
+// time, sky top, sky low, cloud, shade tint
+const keys=[[0,'#b83a78','#ffc3a0','#ffdccb','#ff9f8a'],[.35,'#1673c4','#a9e2f5','#ffffff','#ffffff'],[.7,'#b92c4a','#ffb03a','#ff8f6b','#ffb489'],[.86,'#3a1c70','#e0567a','#7d3b8c','#8a62b0'],[1,'#150f3d','#4a3796','#3a2d78','#5a50a8']].map(k=>[k[0],...k.slice(1).map(hex)]);
+const pal=t=>{let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],k=(t-a[0])/(b[0]-a[0]);return[1,2,3,4].map(j=>mix(a[j],b[j],k))};
+const names=[[.12,'Dawn'],[.27,'Morning'],[.45,'Midday'],[.6,'Afternoon'],[.79,'Sunset'],[.9,'Dusk'],[2,'Night']];
+let W=0,H=0,hy=0,t=.7,wind=.5,spin=.4,rows=[],planted=[],live=true;
+try{planted=JSON.parse(localStorage.getItem('rh-planted'))||[]}catch(e){}
+
+let tn=null;const dim=h=>tn?css(hex(h).map((v,i)=>v*tn[i]/255)):h;
+function tulip(g,x,y,s,f,sway=0){ // s = full height
+  const hx=x+sway*s,hh=s*.36,w=s*.3*f.w,top=y-s;
+  g.lineCap='round';g.strokeStyle=dim('#1d8a4c');g.lineWidth=s*.045;
+  g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x,y-s*.4,hx,top+hh);g.stroke();
+  g.fillStyle=dim('#27a35a');g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-s*.24,y-s*.2,x-s*.2,y-s*.5);g.quadraticCurveTo(x-s*.03,y-s*.3,x,y);g.fill();
+  g.fillStyle=dim('#157443');g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+s*.22,y-s*.12,x+s*.2,y-s*.4);g.quadraticCurveTo(x+s*.03,y-s*.24,x,y);g.fill();
+  g.save();g.translate(hx,top+hh);g.rotate(sway*.7);
+  const pet=(dx,ww,h,col)=>{g.fillStyle=dim(col);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(dx-ww,-h*.05,dx-ww*1.05,-h*.7,dx*1.25,-h);g.bezierCurveTo(dx+ww*1.05,-h*.7,dx+ww,-h*.05,0,0);g.fill()};
+  pet(-w*.2,w*.4,hh*.92,f.b);pet(w*.2,w*.4,hh*.92,f.b);
+  pet(-w*.42,w*.42,hh,f.a);pet(w*.42,w*.42,hh,f.d);pet(0,w*.5,hh*.86,f.a);
+  if(f.s&&s>40){g.strokeStyle=dim(f.c);g.lineWidth=s*.012;for(let i=-f.s;i<=f.s;i++){g.beginPath();g.moveTo(i*w*.03,-hh*.12);g.quadraticCurveTo(i*w*.13,-hh*.4,i*w*.07,-hh*(.74-Math.abs(i)*.06));g.stroke()}}
+  g.restore();
+}
+const hues=[['#ff3d5a','#a8133f','#d92b3a'],['#ff5fa0','#b01e68','#e63e84'],['#ffc72e','#d9790f','#f5a81c'],['#ff8230','#b93a17','#e8611f'],['#8d4bd8','#4a1d8c','#6d34b8'],['#fff3e4','#dba6ac','#f0d2cd'],['#5b1d63','#2b0f3a','#431350']];
+const plain=i=>({a:hues[i][0],b:hues[i][1],d:hues[i][2],c:'#ffffff',w:1,s:0});
+const sprites=hues.map((_,i)=>{const o=document.createElement('canvas');o.width=100;o.height=170;tulip(o.getContext('2d'),50,168,160,plain(i));return o});
+const order=[1,5,0,2,4,3,1];
+const depth=y=>Math.max(.02,(y-hy)/(H-hy));
+const size=y=>8+depth(y)*Math.min(130,H*.17);
+
+function lay(){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;hy=H*.62;
+  cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);rows=[];
+  const N=21;for(let i=0;i<N;i++){const y=hy+8+((i+.6)/N)**1.7*(H-hy+30),s=size(y),gap=s*.42,h=order[Math.min(6,i/3|0)],xs=[];
+    for(let x=-gap+(i%2)*gap/2,n=0;x<W+gap;x+=gap,n++)xs.push(x+Math.sin(n*12.9+i*7)*gap*.22);rows.push({y,s,h,xs})}
+}
+const cloud=(x,y,s)=>{c.beginPath();c.ellipse(x,y,s*1.5,s*.24,0,0,TAU);c.ellipse(x-s*.5,y-s*.16,s*.5,s*.32,0,0,TAU);c.ellipse(x+s*.25,y-s*.28,s*.62,s*.44,0,0,TAU);c.fill()};
+const poly=(col,...p)=>{c.fillStyle=col;c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.fill()};
+
+function mill(x,y,s,a,night){
+  c.save();c.translate(x,y);c.scale(s,s);
+  poly('#7a2f3c',[-34,0],[34,0],[30,-46],[-30,-46]);poly('#58203a',[8,0],[34,0],[30,-46],[7,-46]);
+  c.fillStyle='#fff6e6';c.fillRect(-42,-50,84,6);for(let i=-40;i<=40;i+=16)c.fillRect(i,-62,3,14);c.fillRect(-42,-64,84,3);
+  poly('#4a2352',[-27,-50],[27,-50],[17,-128],[-17,-128]);poly('#341340',[6,-50],[27,-50],[17,-128],[4,-128]);
+  c.fillStyle='#d92b3a';c.beginPath();c.moveTo(-21,-126);c.quadraticCurveTo(-18,-154,2,-154);c.quadraticCurveTo(20,-152,21,-126);c.fill();
+  c.fillStyle=night>.3?'#ffd65c':'#f6e2c8';c.fillRect(-7,-94,11,14);c.fillRect(-8,-72,12,15);c.fillRect(-22,-32,11,14);c.fillStyle='#fff6e6';c.fillRect(-4,-26,16,26);c.fillStyle='#168a5a';c.fillRect(-2,-24,12,24);
+  c.translate(0,-136);c.rotate(a);
+  for(let k=0;k<4;k++){c.rotate(TAU/4);c.fillStyle='#fff6e6';c.fillRect(2,-88,15,70);c.strokeStyle='#8c5a52';c.lineWidth=1.2;c.beginPath();for(let i=0;i<=7;i++){c.moveTo(0,-88+i*10);c.lineTo(17,-88+i*10)}c.moveTo(17,-88);c.lineTo(17,-18);c.stroke();c.fillStyle='#2b0f3a';c.fillRect(-1.6,-92,3.4,92)}
+  c.fillStyle='#ffc72e';c.beginPath();c.arc(0,0,6,0,TAU);c.fill();c.restore();
+}
+let ang=.5;
+function draw(ms){
+  const [top,low,cl,tint]=pal(t),night=Math.max(0,(t-.76)/.24),day=c.createLinearGradient(0,0,0,hy);
+  day.addColorStop(0,css(top));day.addColorStop(.45,css(mix(top,low,.35)));day.addColorStop(1,css(low));c.fillStyle=day;c.fillRect(0,0,W,hy+2);
+  if(night>.1){c.fillStyle=css([255,246,230],night);for(let i=0;i<90;i++){const x=(i*137.5)%W,y=(i*61.8)%(hy*.85),r=.7+(i%4)*.4*(1+.3*Math.sin(ms/700+i));c.fillRect(x,y,r*1.6,r*1.6)}}
+  const x=W*(.08+.84*t),R=Math.min(74,W*.085);
+  if(t<.88){const y=hy-Math.sin(Math.PI*Math.min(1,(t+.06)/.94))*H*.23+ (t>.8?(t-.8)*H*.9:0);
+    for(const [k,o] of [[2.5,.14],[1.7,.2]]){c.fillStyle=css([255,228,140],o);c.beginPath();c.arc(x,y,R*k,0,TAU);c.fill()}
+    c.fillStyle=css(mix([255,240,170],[255,214,72],Math.abs(t-.35)*2));c.beginPath();c.arc(x,y,R,0,TAU);c.fill()}
+  if(t>.84){const y=hy-(t-.84)/.16*H*.26,q=R*.7;c.fillStyle=css([255,240,205],.13);c.beginPath();c.arc(x,y,q*1.9,0,TAU);c.fill();c.fillStyle='#fff0cd';c.beginPath();c.arc(x,y,q,0,TAU);c.fill();c.fillStyle='#e6cfae';for(const [a,b,r] of [[-.3,-.2,.2],[.25,.3,.26],[.35,-.4,.12]]){c.beginPath();c.arc(x+a*q,y+b*q,r*q,0,TAU);c.fill()}}
+  const u=Math.max(26,Math.min(70,W*.06)),mv=still?0:ms*.006;
+  c.fillStyle=css(cl,.88);[[.1,.46,1],[.45,.5,.75],[.82,.2,1.2],[.98,.4,.8],[.62,.1,.7]].forEach(([a,b,s],i)=>cloud((a*(W+400)+mv*(.6+i*.2))%(W+400)-200,b*H,u*s));
+  // far land
+  const shade=o=>mix(o,mix(low,top,.4),.5);
+  c.fillStyle=css(shade([90,60,130]));c.beginPath();c.moveTo(0,hy+4);for(let i=0;i<=60;i++){const px=i/60*W;c.lineTo(px,hy-9-Math.abs(Math.sin(i*1.7)+Math.sin(i*.6))*7)}c.lineTo(W,hy+4);c.fill();
+  const sx=W*.2;c.fillRect(sx,hy-44,12,44);c.beginPath();c.moveTo(sx-2,hy-44);c.lineTo(sx+6,hy-80);c.lineTo(sx+14,hy-44);c.fill();for(let i=0;i<4;i++){const hx=sx+22+i*20;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx,hy-13);c.lineTo(hx+9,hy-24);c.lineTo(hx+18,hy-13);c.lineTo(hx+18,hy);c.fill()}
+  c.fillStyle='#1c7a4a';c.fillRect(0,hy,W,H-hy);
+  const ms1=Math.min(1.65,Math.max(1,W/620)),mx=W*(W<600?.76:.8);
+  // canal
+  poly(css(mix(low,top,.25)),[mx-W*.2,hy+2],[mx-W*.17,hy+2],[W*.42,H],[W*.16,H]);
+  for(let i=0;i<34;i++){const q=(i/34)**1.5,y=hy+10+q*(H-hy),a=mx-W*.2+(W*.36-mx)*q,b=mx-W*.17+(W*.59-mx)*q,l=(b-a)*(.16+.12*(i%3)),gx=a+(b-a-l)*((i*.618+(still?0:Math.sin(ms/1500+i)*.06)+1)%1);c.fillStyle=css(mix(low,[255,250,220],.55),.75);c.fillRect(gx,y,l,1+q*4)}
+  c.fillStyle='#22884f';c.beginPath();c.ellipse(mx,hy+8,105*ms1,20*ms1,0,Math.PI,TAU);c.fill();
+  mill(mx,hy-8*ms1,ms1,ang,night);
+  const edge=(y,a,b)=>a+(b-a)*((y-hy-2)/(H-hy-2));
+  let pi=0;const pl=planted.filter(p=>p&&p.f).map(p=>({...p,py:hy+p.y*(H-hy)})).sort((a,b)=>a.py-b.py);
+  const own=y=>{for(;pi<pl.length&&pl[pi].py<=y;pi++){const p=pl[pi];tulip(c,p.x*W,p.py,size(p.py)*2.3,p.f,Math.sin(ms/600+p.x*9)*.05*(1+wind))}};
+  for(const r of rows){const L=edge(r.y,mx-W*.2,W*.16),Q=edge(r.y,mx-W*.17,W*.42),w=r.s*.59;
+    for(const px of r.xs){if(px>L-r.s*.12&&px<Q+r.s*.12)continue;const k=still?0:(Math.sin(ms/520+px*.012+r.y*.02)*.05+.03)*(.5+wind);
+      c.save();c.transform(1,0,-k*1.6,1,px,r.y);c.drawImage(sprites[r.h],-w/2,-r.s,w,r.s);c.restore()}}
+  // light of the hour over the land
+  c.globalCompositeOperation='multiply';c.fillStyle=css(tint);c.fillRect(0,hy-4,W,H-hy+4);c.globalCompositeOperation='source-over';
+  tn=tint;own(1e9);tn=null;
+  if(night>.3)for(let i=0;i<26;i++){const fx=(i*97+Math.sin(ms/1900+i)*40+W)%W,fy=hy+20+(i*53)%(H-hy-20)+Math.sin(ms/1300+i*2)*14;c.fillStyle=css([255,226,110],night*(.45+.45*Math.sin(ms/500+i*3)));c.beginPath();c.arc(fx,fy,2.6,0,TAU);c.fill()}
+}
+let last=0,raf=0;
+function loop(ms){const d=Math.min(50,ms-last);last=ms;wind+=(.5-wind)*d*.0007;spin+=(.25+wind*.9-spin)*d*.002;ang+=spin*d*.001;draw(ms);raf=live?requestAnimationFrame(loop):0}
+const again=()=>{if(still)draw(0)};
+function setT(v){t=Math.max(0,Math.min(1,v));$('time').value=Math.round(t*100);const n=names.find(k=>t<k[0])[1];$('clock').textContent=n;$('time').setAttribute('aria-valuetext',n);again()}
+$('time').addEventListener('input',e=>setT(e.target.value/100));
+
+const save=()=>{planted=planted.slice(-40);try{localStorage.setItem('rh-planted',JSON.stringify(planted))}catch(e){}again()};
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+let drag=false,lx=null;
+cv.addEventListener('pointerdown',e=>{const[x,y]=at(e);if(y<hy){drag=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';setT((x/W-.08)/.84)}});
+cv.addEventListener('pointermove',e=>{const[x]=at(e);if(lx!==null)wind=Math.min(4,wind+Math.abs(x-lx)*.006);lx=x;if(drag)setT((x/W-.08)/.84)});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=false;cv.style.cursor=''});
+cv.addEventListener('pointerleave',()=>lx=null);
+cv.addEventListener('click',e=>{const[x,y]=at(e);if(y>hy+8){planted.push({x:x/W,y:(y-hy)/(H-hy),f:plain(Math.random()*7|0)});save()}});
+
+// a name becomes a flower
+const colour=['Scarlet','Rose','Golden','Amber','Violet','Ivory','Midnight'],marks=['smooth petals','one fine feather','feathered petals','deeply feathered petals'];
+let flower;
+function grow(){
+  const n=$('who').value.trim()||'Nobody';let h=2166136261;for(const q of n.toLowerCase())h=Math.imul(h^q.codePointAt(0),16777619)>>>0;h^=h>>>13;h=Math.imul(h,1540483477)>>>0;h=(h^h>>>15)>>>0;
+  const i=h%7,j=(i+1+(h>>>5)%6)%7,s=(h>>>9)%4,w=.85+((h>>>12)%40)/100;
+  flower={a:hues[i][0],b:hues[j][1],d:hues[i][2],c:hues[j][0],w,s};
+  $('variety').textContent=colour[i]+' '+n;$('traits').textContent=`${w>1.05?'A wide':'A slim'} bloom with ${marks[s]} and ${colour[j]==='Amber'||colour[j]==='Ivory'?'an':'a'} ${colour[j].toLowerCase()} heart.`;
+  const b=$('bloom'),g=b.getContext('2d'),S=b.width=b.height=900;g.fillStyle=i<2?'#ffe7b0':'#ff4f8b';g.fillRect(0,0,S,S);
+  g.fillStyle=i<2?'#ff8a3c':'#ffc72e';g.beginPath();g.arc(S/2,S*.42,S*.33,0,TAU);g.fill();g.fillStyle='#2b0f3a';g.beginPath();g.ellipse(S/2,S*1.02,S*.75,S*.16,0,0,TAU);g.fill();
+  tulip(g,S/2,S*.92,S*.84,flower,.02);
+}
+$('who').addEventListener('input',grow);
+$('plant').addEventListener('click',()=>{const side=Math.random()<.35;planted.push({x:side?.05+Math.random()*.12:.55+Math.random()*.38,y:.42+Math.random()*.15,f:flower});save();$('home').scrollIntoView()});
+
+const start=d=>{if(d&&d.t!=null){setT(d.t);$('who').value=d.n}grow()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t,n:$('who').value}));
+setT(.7);grow();hot?.ready?hot.ready(start):start(hot?.data);
+const size1=new ResizeObserver(()=>{lay();draw(last)});size1.observe(cv);
+const seen=new IntersectionObserver(e=>{live=e[0].isIntersecting&&!still;if(live&&!raf)raf=requestAnimationFrame(loop)});seen.observe(cv);
+}
+</script>
+</body>
+</html>
